@@ -1,0 +1,83 @@
+﻿<Window x:Class="LeñadorAdrianBot.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LeñadorAdrianBot"
+        mc:Ignorable="d"
+        Title="Leñador Adrian Bot - Gestor de Certificados de Vivienda Energetica" 
+        Height="600" Width="800"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Menú superior -->
+        <Menu Grid.Row="0">
+            <MenuItem Header="Archivo">
+                <MenuItem Name="miSalir" Header="Salir" Click="miSalir_Click"/>
+            </MenuItem>
+            <MenuItem Name="miTramite" Header="Trámite">
+                <MenuItem Name="miCertificadoPresencial" Header="Certificado Presencial" Click="miCertificadoPresencial_Click"/>
+                <MenuItem Name="miCertificadoTelematico" Header="Certificado Telemático" Click="miCertificadoTelematico_Click"/>
+                <MenuItem Name="miCitaPrevia" Header="Cita Previa" Click="miCitaPrevia_Click"/>
+            </MenuItem>
+            <MenuItem Header="Certificado Digital">
+                <MenuItem Name="miCamarfirma" Header="Camarfirma" Click="miCamarfirma_Click"/>
+                <MenuItem Name="miFNMT" Header="FNMT" Click="miFNMT_Click"/>
+                <MenuItem Name="miDNIElectronico" Header="DNI Electrónico" Click="miDNIElectronico_Click"/>
+                <MenuItem Name="miClavePin" Header="Clave PIN" Click="miClavePin_Click"/>
+                <MenuItem Name="miClavePermanente" Header="Clave Permanente" Click="miClavePermanente_Click"/>
+            </MenuItem>
+            <MenuItem Header="Idioma">
+                <MenuItem Name="miEspañol" Header="Español" Click="miIdioma_Click"/>
+                <MenuItem Name="miEnglish" Header="English" Click="miIdioma_Click"/>
+                <MenuItem Name="miBable" Header="Bable" Click="miIdioma_Click"/>
+                <MenuItem Name="miAndaluz" Header="Andaluz" Click="miIdioma_Click"/>
+                <MenuItem Name="miValenciano" Header="Valenciano" Click="miIdioma_Click"/>
+                <MenuItem Name="miEuskera" Header="Euskera" Click="miIdioma_Click"/>
+                <MenuItem Name="miAleman" Header="Alemán" Click="miIdioma_Click"/>
+                <MenuItem Name="miMarroqui" Header="Marroquí" Click="miIdioma_Click"/>
+                <MenuItem Name="miÁrabe" Header="Árabe" Click="miIdioma_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Área principal -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20" Orientation="Vertical">
+                <TextBlock x:Name="tbTitulo" Text="Bienvenido al Leñador Adrian Bot" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <RadioButton x:Name="rbPresencial" Content="Presencial" Margin="0,0,10,0" IsChecked="True" Click="rbTramite_Click"/>
+                    <RadioButton x:Name="rbTelematico" Content="Telemático" Click="rbTramite_Click"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <RadioButton x:Name="rbCitaPrevia" Content="Cita Previa" Margin="0,0,10,0" IsChecked="True" Click="rbTramite_Click"/>
+                    <RadioButton x:Name="rbDirecto" Content="Trámite Directo" Click="rbTramite_Click"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <ComboBox x:Name="cmbTipoCertificado" Width="200" Margin="0,0,10,0" SelectionChanged="cmbTipoCertificado_SelectionChanged"/>
+                    <TextBlock Text="Tipo de certificado:" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <ComboBox x:Name="cmbIdentificacion" Width="200" Margin="0,0,10,0" SelectionChanged="cmbIdentificacion_SelectionChanged"/>
+                    <TextBlock Text="Identificación:" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <ComboBox x:Name="cmbCertificadoDigital" Width="200" Margin="0,0,10,0" SelectionChanged="cmbCertificadoDigital_SelectionChanged"/>
+                    <TextBlock Text="Certificado digital:" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button x:Name="btnSolicitar" Content="Solicitar Trámite" Width="150" Height="30" Click="btnSolicitar_Click" Margin="0,10,0,0" FontSize="14" Background="Green" Foreground="White"/>
+                <TextBlock x:Name="tbEstado" Text="" Height="30" Margin="0,10,0,0" FontStyle="Italic"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Estado inferior -->
+        <StatusBar Grid.Row="2">
+            <StatusBarItem Content="Leñador Adrian Bot v1.0 | Gestor de Certificados de Vivienda Energetica Comunidad de Madrid"/>
+        </StatusBar>
+    </Grid>
+</Window>
